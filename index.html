@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Chính sách Thưởng & Hoa hồng GPS - Interactive Hub</title>
+    
+    <!-- Tải thư viện Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0A192F',
+                            navyLight: '#112240',
+                            orange: '#F48024',
+                            orangeHover: '#e07520',
+                            slateBg: '#F8FAFC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom scrollbar styling for high-end look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* Smooth CSS transitions */
+        .transition-all-300 {
+            transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hide default scrollbar but keep functionality for mobile swipe panels */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Touch-friendly optimizations */
+        @media (pointer: coarse) {
+            input[type="range"] {
+                min-height: 44px;
+            }
+            button, a, label {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .nav-link {
+                min-height: unset;
+                display: inline;
+            }
+        }
+
+        /* Premium mobile menu toggle transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.2s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.active {
+            max-height: 500px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-900 selection:bg-orange-200 antialiased">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-brand-navy text-white shadow-xl backdrop-blur-md bg-opacity-95 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer group">
+                <div class="bg-brand-orange p-2.5 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 shadow-lg shadow-orange-500/20">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                        <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-tighter text-white block leading-none">GPS</span>
+                    <span class="text-[9px] text-brand-orange uppercase tracking-widest font-bold mt-1 block">Group Policy</span>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation links -->
+            <div class="hidden lg:flex space-x-6 xl:space-x-8 text-xs font-semibold uppercase tracking-wider items-center">
+                <a href="#tuyen-dung" class="nav-link hover:text-brand-orange text-slate-300 transition-colors py-2">Tuyển dụng</a>
+                <a href="#tu-van" class="nav-link hover:text-brand-orange text-slate-300 transition-colors py-2">Tư vấn / Setup</a>
+                <a href="#phoi-hop" class="nav-link hover:text-brand-orange text-slate-300 transition-colors py-2">Phối hợp</a>
+                <a href="#lo-trinh" class="nav-link hover:text-brand-orange text-slate-300 transition-colors py-2">Lộ trình</a>
+                <a href="#quy-dinh" class="nav-link hover:text-brand-orange text-slate-300 transition-colors py-2">Quy định</a>
+                <a href="#calculator" class="bg-brand-orange hover:bg-brand-orangeHover text-white px-5 py-3 rounded-full font-bold transition-all-300 shadow-md shadow-orange-500/10 flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 11h.01M12 7h.01M15 11h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    Công cụ tính toán
+                </a>
+            </div>
+
+            <!-- Mobile menu button (Enhanced for touch targets) -->
+            <div class="flex items-center lg:hidden">
+                <button onclick="toggleMobileMenu()" class="p-3 -mr-2 text-slate-400 hover:text-white focus:outline-none transition-colors" aria-label="Toggle menu">
+                    <svg class="w-7 h-7" id="menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile dropdown menu (Enhanced for smooth drop animation) -->
+        <div id="mobile-menu" class="lg:hidden bg-brand-navyLight border-t border-white/5 px-4 space-y-1 shadow-inner">
+            <div class="py-3 space-y-1">
+                <a href="#tuyen-dung" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-brand-orange py-3 px-2 rounded-lg hover:bg-white/5 font-medium transition-colors">1. HĐ Tuyển dụng</a>
+                <a href="#tu-van" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-brand-orange py-3 px-2 rounded-lg hover:bg-white/5 font-medium transition-colors">2. HĐ Tư vấn & Setup</a>
+                <a href="#phoi-hop" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-brand-orange py-3 px-2 rounded-lg hover:bg-white/5 font-medium transition-colors">3. Cơ chế Phối hợp</a>
+                <a href="#lo-trinh" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-brand-orange py-3 px-2 rounded-lg hover:bg-white/5 font-medium transition-colors">4. Lộ trình Nhân sự</a>
+                <a href="#quy-dinh" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-brand-orange py-3 px-2 rounded-lg hover:bg-white/5 font-medium transition-colors">5. Quy định chung</a>
+                <div class="pt-2 pb-1">
+                    <a href="#calculator" onclick="toggleMobileMenu()" class="block text-center bg-brand-orange hover:bg-brand-orangeHover text-white py-3.5 rounded-xl font-bold transition-colors shadow-lg shadow-orange-500/20">Sử dụng Trình tính toán</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-brand-navy py-12 sm:py-20 md:py-28 overflow-hidden text-white">
+        <!-- Abstract graphics / glowing effects -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-brand-orange opacity-15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 left-0 w-80 h-80 bg-blue-600 opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-brand-orange border border-white/10 uppercase tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse"></span> Tài liệu lưu hành nội bộ
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Cơ Chế & Chính Sách <span class="text-brand-orange">Thưởng Sale Nội Bộ</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Hệ thống cơ chế minh bạch, công bằng nhằm thúc đẩy sự phát triển của từng cá nhân và tập thể. Tối ưu hóa thu nhập xứng đáng theo năng lực và mức độ đóng góp hiệu quả.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <a href="#calculator" class="bg-brand-orange hover:bg-brand-orangeHover text-white px-8 py-4 rounded-full font-bold transition-all-300 transform hover:scale-[1.03] shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2">
+                            <span>Công cụ tính thưởng</span>
+                            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                        </a>
+                        <a href="#tuyen-dung" class="bg-white/10 hover:bg-white/15 border border-white/10 text-white px-8 py-4 rounded-full font-bold transition-all-300 text-center flex items-center justify-center">
+                            Xem chi tiết các mốc
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Quick Indicator / Widget -->
+                <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-sm shadow-2xl relative w-full">
+                    <div class="absolute -top-3 right-4 sm:right-6 bg-brand-orange text-white text-[10px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">
+                        Đột phá thu nhập
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold mb-4 text-white flex items-center gap-2">
+                        <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        Quy tắc vàng của GPS
+                    </h3>
+                    <div class="space-y-3.5">
+                        <div class="flex items-start gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
+                            <span class="bg-orange-500/20 text-brand-orange w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+                            <span class="text-xs sm:text-sm text-slate-300"><strong>Tuyển dụng lũy tiến vượt trội:</strong> Đạt tới mốc thưởng cực khủng lên đến <strong class="text-white">2.000.000 VNĐ / UV</strong> khi vượt chỉ tiêu.</span>
+                        </div>
+                        <div class="flex items-start gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
+                            <span class="bg-orange-500/20 text-brand-orange w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+                            <span class="text-xs sm:text-sm text-slate-300"><strong>Chia sẻ trách nhiệm - Phân bổ minh bạch:</strong> Hoa hồng được phân rã chi tiết qua 5 bước từ lúc tạo data đến lúc thu hồi công nợ.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Quick View -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 sm:-mt-10 mb-12 sm:mb-16 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-xl flex items-center space-x-4 border-b-4 border-brand-orange transition-all-300 hover:transform hover:-translate-y-1">
+                <div class="bg-orange-100 p-3.5 rounded-xl text-brand-orange shrink-0">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <line x1="19" x2="19" y1="8" y2="14" />
+                        <line x1="22" x2="16" y1="11" y2="11" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">HĐ Tuyển dụng</p>
+                    <p class="text-lg sm:text-xl font-bold text-brand-navy">Thưởng theo đầu UV</p>
+                    <span class="text-xs text-slate-500">Thưởng lũy tiến siêu hấp dẫn</span>
+                </div>
+            </div>
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-xl flex items-center space-x-4 border-b-4 border-brand-navy transition-all-300 hover:transform hover:-translate-y-1">
+                <div class="bg-blue-100 p-3.5 rounded-xl text-brand-navy shrink-0">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                        <polyline points="16 7 22 7 22 13" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">HĐ Tư vấn / Setup</p>
+                    <p class="text-lg sm:text-xl font-bold text-brand-navy">Thưởng Doanh số</p>
+                    <span class="text-xs text-slate-500">Mức chiết khấu từ 3% đến 5%</span>
+                </div>
+            </div>
+            <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-xl flex items-center space-x-4 border-b-4 border-brand-orange transition-all-300 hover:transform hover:-translate-y-1">
+                <div class="bg-orange-100 p-3.5 rounded-xl text-brand-orange shrink-0">
+                    <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-wider">Cơ chế phối hợp</p>
+                    <p class="text-lg sm:text-xl font-bold text-brand-navy">Chia theo công đoạn</p>
+                    <span class="text-xs text-slate-500">Phân chia công bằng theo 5 Bước</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section A: Recruitment -->
+    <section id="tuyen-dung" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-16">
+            <span class="text-brand-orange font-bold tracking-widest uppercase text-xs bg-orange-100 px-3 py-1 rounded-full">Phần A</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy mt-3 uppercase tracking-tight">Đối với Hợp đồng Tuyển dụng</h2>
+            <div class="w-16 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+            <div class="flex flex-col justify-between h-full">
+                <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-slate-100 h-full flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-brand-navy mb-6 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-slate-100 text-brand-navy flex items-center justify-center text-sm font-bold shrink-0">1</span>
+                            Nguyên tắc tính & Điều kiện thanh toán
+                        </h3>
+                        <div class="space-y-5">
+                            <div class="bg-slate-50/50 p-4 sm:p-5 rounded-2xl border-l-4 border-brand-orange">
+                                <p class="text-xs font-bold text-brand-orange uppercase mb-1 tracking-wider">Nguyên tắc tính:</p>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed italic">
+                                    Thưởng dựa trên số lượng Ứng viên (UV) thực tế đi làm và vượt qua thời gian bảo hành tại các đơn vị/dự án thuộc phạm vi Khách hàng do Sale khai thác và ký kết hợp đồng.
+                                </p>
+                            </div>
+                            <div class="bg-slate-50/50 p-4 sm:p-5 rounded-2xl border-l-4 border-brand-navy">
+                                <p class="text-xs font-bold text-brand-navy uppercase mb-1 tracking-wider">Điều kiện thanh toán:</p>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Căn cứ trên biên bản xác nhận hết bảo hành hoặc hóa đơn thanh toán tương ứng từ phía Khách hàng. Đảm bảo đúng thời hạn và cam kết chất lượng.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-orange-50 p-4 rounded-2xl border border-orange-100 flex items-start gap-3">
+                        <svg class="w-5 h-5 text-brand-orange mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <p class="text-[11px] sm:text-xs text-brand-orange leading-relaxed">
+                            <strong>Lưu ý quan trọng:</strong> Bảng tỷ lệ thưởng lũy tiến dưới đây áp dụng khi một nhân sự Sale tự mình triển khai xử lý hoàn tất trọn vẹn 100% công việc (từ khai thác đến thu hồi công nợ).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mốc thưởng lũy tiến -->
+            <div class="space-y-5">
+                <h3 class="text-xs sm:text-sm font-extrabold text-brand-navy px-2 uppercase tracking-widest flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-slate-100 text-brand-navy flex items-center justify-center text-sm font-bold shrink-0">2</span>
+                    Bảng mức thưởng lũy tiến (Sale tự xử lý 100%)
+                </h3>
+                <div class="space-y-4">
+                    <!-- Card mốc 1 -->
+                    <div class="group bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-brand-orange/50 hover:shadow-md transition-all-300 flex justify-between items-center relative overflow-hidden">
+                        <div class="relative z-10 pr-4">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="text-[9px] font-bold bg-orange-100 text-brand-orange px-2 py-0.5 rounded-full uppercase">Mức Cơ bản</span>
+                                <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase">Mốc 1: Từ 1 → 5 UV / tháng</p>
+                            </div>
+                            <p class="text-xl sm:text-2xl font-black text-brand-navy">650.000 VNĐ <span class="text-xs text-slate-400 font-normal">/ UV</span></p>
+                            <p class="text-[11px] text-slate-400 mt-2 font-medium flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="16" y2="12" /><line x1="12" x2="12.01" y1="8" y2="8" /></svg>
+                                Áp dụng cho 5 ứng viên đầu tiên thành công trong tháng
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 group-hover:bg-orange-50 p-3 rounded-xl transition-colors flex items-center justify-center relative z-10 shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                        </div>
+                    </div>
+
+                    <!-- Card mốc 2 -->
+                    <div class="group bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-100 hover:border-brand-orange/50 hover:shadow-md transition-all-300 flex justify-between items-center relative overflow-hidden">
+                        <div class="relative z-10 pr-4">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="text-[9px] font-bold bg-orange-100 text-brand-orange px-2 py-0.5 rounded-full uppercase">Mức Tăng Trưởng</span>
+                                <p class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase">Mốc 2: Từ 6 → 10 UV / tháng</p>
+                            </div>
+                            <p class="text-xl sm:text-2xl font-black text-brand-navy">1.000.000 VNĐ <span class="text-xs text-slate-400 font-normal">/ UV</span></p>
+                            <p class="text-[11px] text-slate-400 mt-2 font-medium flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-slate-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="16" y2="12" /><line x1="12" x2="12.01" y1="8" y2="8" /></svg>
+                                Áp dụng cho các ứng viên từ thứ 6 đến thứ 10 trong tháng
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 group-hover:bg-orange-50 p-3 rounded-xl transition-colors flex items-center justify-center relative z-10 shrink-0">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-brand-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                        </div>
+                    </div>
+
+                    <!-- Card mốc 3 -->
+                    <div class="group bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-brand-orange/40 hover:border-brand-orange hover:shadow-md transition-all-300 flex justify-between items-center relative overflow-hidden bg-gradient-to-br from-white to-orange-50/10">
+                        <div class="relative z-10 pr-4">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="text-[9px] font-bold bg-brand-orange text-white px-2 py-0.5 rounded-full uppercase tracking-wider">Mức Xuất Sắc</span>
+                                <p class="text-[10px] sm:text-xs font-bold text-brand-orange uppercase">Mốc 3: Từ UV thứ 11 trở lên / tháng</p>
+                            </div>
+                            <p class="text-xl sm:text-2xl font-black text-brand-orange">2.000.000 VNĐ <span class="text-xs text-slate-400 font-normal">/ UV</span></p>
+                            <p class="text-[11px] text-slate-500 mt-2 font-medium flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-brand-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="16" y2="12" /><line x1="12" x2="12.01" y1="8" y2="8" /></svg>
+                                Thưởng đột phá không giới hạn cho mọi UV đạt sau mốc 10
+                            </p>
+                        </div>
+                        <div class="bg-brand-orange text-white p-3 rounded-xl transition-all flex items-center justify-center relative z-10 shrink-0 shadow-lg shadow-orange-500/20">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section B: Consulting -->
+    <section id="tu-van" class="py-16 sm:py-20 bg-brand-navy text-white relative overflow-hidden">
+        <div class="absolute -top-40 left-1/3 w-96 h-96 bg-brand-orange/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-xs bg-white/10 px-3 py-1 rounded-full">Phần B</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mt-3 mb-4 uppercase tracking-tight">Đối với Hợp đồng Tư vấn / Setup (Thưởng doanh số)</h2>
+                <div class="w-16 h-1.5 bg-brand-orange mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="bg-brand-navyLight border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-w-4xl mx-auto">
+                <!-- Mobile-optimized card layout instead of tables that overflow -->
+                <div class="block md:hidden divide-y divide-white/10">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center gap-2 text-brand-orange text-xs font-bold uppercase tracking-wider">
+                            <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113 3.414l4 4a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                            Loại hợp đồng
+                        </div>
+                        <h4 class="font-bold text-xl text-white">Hợp đồng Tư vấn / Setup</h4>
+                        <p class="text-xs text-slate-400">Dành cho dịch vụ tư vấn doanh nghiệp hoặc triển khai setup quy trình, phòng ban nhân sự.</p>
+                    </div>
+                    <div class="p-6 space-y-2 text-center bg-white/[0.02]">
+                        <div class="flex justify-center items-center gap-2 text-brand-orange text-xs font-bold uppercase tracking-wider mb-2">
+                            <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                            Tỷ lệ thưởng
+                        </div>
+                        <div class="text-4xl sm:text-5xl font-black text-brand-orange drop-shadow-md">3% - 5%</div>
+                        <span class="inline-block px-3 py-1 rounded-full text-[10px] bg-orange-500/10 text-brand-orange border border-orange-500/20 font-bold uppercase">Cao hơn so với thị trường</span>
+                    </div>
+                    <div class="p-6 space-y-2">
+                        <div class="flex items-center gap-2 text-brand-orange text-xs font-bold uppercase tracking-wider mb-2">
+                            <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                            Ghi chú / Cơ chế áp dụng
+                        </div>
+                        <p class="text-slate-300 italic text-xs sm:text-sm leading-relaxed">
+                            "Tính toán dựa trên tổng giá trị thực tế thu hồi được từ các hợp đồng thành công (bậc cụ thể phụ thuộc vào độ khó dự án, khối lượng công việc và cấp bậc chịu trách nhiệm)."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Desktop Table layout for PC -->
+                <div class="hidden md:grid md:grid-cols-3 text-center border-b border-white/10 bg-white/5 py-4">
+                    <div class="p-4 font-bold uppercase text-brand-orange tracking-wider text-sm flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586A1 1 0 0113 3.414l4 4a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                        Loại hợp đồng
+                    </div>
+                    <div class="p-4 font-bold uppercase text-brand-orange tracking-wider text-sm flex items-center justify-center gap-2 border-x border-white/10">
+                        <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        Tỷ lệ thưởng
+                    </div>
+                    <div class="p-4 font-bold uppercase text-brand-orange tracking-wider text-sm flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                        Ghi chú / Cơ chế áp dụng
+                    </div>
+                </div>
+                <div class="hidden md:grid md:grid-cols-3 text-center items-center divide-x divide-white/10 bg-white/[0.02]">
+                    <div class="p-10">
+                        <h4 class="font-bold text-xl text-white">Hợp đồng Tư vấn / Setup</h4>
+                        <p class="text-xs text-slate-400 mt-2">Dành cho dịch vụ tư vấn doanh nghiệp hoặc triển khai setup quy trình, phòng ban nhân sự.</p>
+                    </div>
+                    <div class="p-10">
+                        <div class="text-5xl font-black text-brand-orange drop-shadow-md">3% - 5%</div>
+                        <span class="inline-block mt-2 px-3 py-1 rounded-full text-[10px] bg-orange-500/10 text-brand-orange border border-orange-500/20 font-bold uppercase">Cao hơn so với thị trường</span>
+                    </div>
+                    <div class="p-10 text-center">
+                        <p class="text-slate-300 italic text-sm leading-relaxed">
+                            "Tính toán dựa trên tổng giá trị thực tế thu hồi được từ các hợp đồng thành công (bậc cụ thể phụ thuộc vào độ khó dự án, khối lượng công việc và cấp bậc chịu trách nhiệm)."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section C: Collaboration Flow -->
+    <section id="phoi-hop" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-12">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-xs bg-orange-100 px-3 py-1 rounded-full">Phần C</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy mt-3 uppercase tracking-tight">Cơ chế phối hợp bộ phận (Chia theo công đoạn)</h2>
+                <div class="w-16 h-1.5 bg-brand-orange mx-auto mt-4 mb-6 rounded-full"></div>
+                <p class="text-slate-500 max-w-3xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
+                    Cơ chế này áp dụng khi có sự tham gia của Thực tập sinh Kinh doanh / Nhân viên Kinh doanh (Khai thác dữ liệu khách hàng & tư vấn - chốt hợp đồng) và Sale Admin (Chăm sóc & thu hồi công nợ). Tổng mức thưởng được phân bổ cụ thể như sau:
+                </p>
+            </div>
+
+            <!-- Tabs/Process Layout Container -->
+            <div class="relative">
+                <!-- Tabs list - Scrollable on mobile with snap and scroll indicators -->
+                <div class="overflow-x-auto pb-4 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar snap-x snap-mandatory scroll-smooth" id="process-tabs-container">
+                    <div class="flex min-w-[760px] lg:min-w-0 md:justify-between gap-3" id="process-tabs">
+                        <!-- Loaded dynamically via JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Visual mobile swipe indicator -->
+                <div class="flex justify-center gap-1 mb-4 lg:hidden" id="tab-indicators-mobile">
+                    <!-- Dots loaded via JS -->
+                </div>
+
+                <!-- Step Info Card -->
+                <div class="bg-slate-50 rounded-3xl p-5 sm:p-8 border border-slate-100 shadow-inner" id="process-content">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Calculator Tool Section -->
+    <section id="calculator" class="py-16 sm:py-20 bg-gradient-to-br from-slate-900 to-brand-navy text-white relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-brand-orange/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10 sm:mb-12">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-xs bg-white/10 px-3 py-1 rounded-full">Bộ công cụ</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mt-3 text-white uppercase tracking-tight">Công Cụ Ước Tính Hoa Hồng</h2>
+                <div class="w-16 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+                <p class="text-slate-300 max-w-2xl mx-auto mt-4 text-xs sm:text-sm">
+                    Kéo chỉnh thông số hoặc tick chọn các bước bạn tham gia trong quy trình để dự phóng thu nhập chính xác theo biểu phí chính sách.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                <!-- Controls Side (Left) -->
+                <div class="lg:col-span-7 bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-8 backdrop-blur-md space-y-6 sm:space-y-8">
+                    
+                    <!-- 1. Select Role -->
+                    <div>
+                        <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-orange mb-3">Bước 1: Chọn Cấp bậc / Vai trò của bạn</label>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                            <button onclick="setCalcRole('tts')" id="role-btn-tts" class="py-3 px-2 rounded-xl border text-center transition-all-300 bg-white/5 border-white/10 hover:border-brand-orange font-bold text-xs sm:text-sm flex items-center justify-center min-h-[44px]">
+                                TTS Sale
+                            </button>
+                            <button onclick="setCalcRole('thuviec')" id="role-btn-thuviec" class="py-3 px-2 rounded-xl border text-center transition-all-300 bg-white/5 border-white/10 hover:border-brand-orange font-bold text-xs sm:text-sm flex items-center justify-center min-h-[44px]">
+                                Thử Việc
+                            </button>
+                            <button onclick="setCalcRole('senior')" id="role-btn-senior" class="py-3 px-2 rounded-xl border text-center transition-all-300 bg-brand-orange border-brand-orange font-bold text-xs sm:text-sm shadow-md shadow-orange-500/20 flex items-center justify-center min-h-[44px]">
+                                Senior Sale
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Select Contract Type -->
+                    <div>
+                        <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-orange mb-3">Bước 2: Chọn Loại Hợp đồng triển khai</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <label class="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/10 cursor-pointer hover:border-brand-orange transition-colors min-h-[44px]">
+                                <input type="radio" name="calc-contract" value="tuyendung" checked onchange="toggleCalcType('tuyendung')" class="w-5 h-5 text-brand-orange accent-brand-orange focus:ring-0 shrink-0">
+                                <span class="text-xs sm:text-sm font-bold">Hợp đồng Tuyển dụng</span>
+                            </label>
+                            <label class="flex items-center gap-3 bg-white/5 p-4 rounded-2xl border border-white/10 cursor-pointer hover:border-brand-orange transition-colors min-h-[44px]">
+                                <input type="radio" name="calc-contract" value="tuvan" onchange="toggleCalcType('tuvan')" class="w-5 h-5 text-brand-orange accent-brand-orange focus:ring-0 shrink-0">
+                                <span class="text-xs sm:text-sm font-bold">HĐ Tư vấn / Setup</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 3. Dynamic input metrics based on Type Selection -->
+                    <!-- Recruitment inputs -->
+                    <div id="calc-input-tuyendung" class="space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+                            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-orange">Bước 3: Số lượng UV thành công / Tháng</label>
+                            <span class="text-lg sm:text-xl font-extrabold text-white bg-brand-orange px-3.5 py-1 rounded-xl self-start sm:self-auto" id="uv-badge-val">8 UV</span>
+                        </div>
+                        <input type="range" id="input-uv-count" min="1" max="30" value="8" oninput="calculateCommission()" class="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-brand-orange transition-all duration-150">
+                        <div class="flex justify-between text-[9px] sm:text-[10px] text-slate-400 font-bold px-1">
+                            <span>1 UV</span>
+                            <span>5 (Mốc 1)</span>
+                            <span>10 (Mốc 2)</span>
+                            <span>30+ (Mốc 3)</span>
+                        </div>
+
+                        <!-- Choose Gói Thưởng -->
+                        <div class="pt-4">
+                            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Chọn gói định giá gốc theo HĐ:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                                <label class="flex items-center gap-3 bg-white/5 p-3.5 rounded-xl border border-white/5 cursor-pointer min-h-[44px]">
+                                    <input type="radio" name="uv-rate" value="650" checked onchange="calculateCommission()" class="w-5 h-5 accent-brand-orange shrink-0">
+                                    <span class="text-xs">Gói Tiêu Chuẩn (Mốc max 650K)</span>
+                                </label>
+                                <label class="flex items-center gap-3 bg-white/5 p-3.5 rounded-xl border border-white/5 cursor-pointer min-h-[44px]">
+                                    <input type="radio" name="uv-rate" value="350" onchange="calculateCommission()" class="w-5 h-5 accent-brand-orange shrink-0">
+                                    <span class="text-xs">Gói Hỗ trợ (Mốc max 350K)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Consulting inputs -->
+                    <div id="calc-input-tuvan" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-orange mb-3">Bước 3: Tổng Giá Trị Hợp Đồng Thực Thu (VNĐ)</label>
+                            <div class="relative">
+                                <input type="number" id="input-contract-val" value="150000000" oninput="calculateCommission()" class="w-full bg-white/5 border border-white/10 rounded-2xl p-4 pl-12 font-bold text-base sm:text-lg text-white focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange">
+                                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 font-extrabold text-sm">đ</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Chọn phần trăm hoa hồng định biên (3% - 5%)</label>
+                            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                                <label class="flex items-center justify-center p-3 rounded-xl bg-white/5 border border-white/5 cursor-pointer hover:border-brand-orange min-h-[44px]">
+                                    <input type="radio" name="consult-rate" value="0.03" checked onchange="calculateCommission()" class="sr-only">
+                                    <span class="text-xs font-bold text-center">3% (Thấp)</span>
+                                </label>
+                                <label class="flex items-center justify-center p-3 rounded-xl bg-white/5 border border-white/5 cursor-pointer hover:border-brand-orange min-h-[44px]">
+                                    <input type="radio" name="consult-rate" value="0.04" onchange="calculateCommission()" class="sr-only">
+                                    <span class="text-xs font-bold text-center">4% (Vừa)</span>
+                                </label>
+                                <label class="flex items-center justify-center p-3 rounded-xl bg-white/5 border border-white/5 cursor-pointer hover:border-brand-orange min-h-[44px]">
+                                    <input type="radio" name="consult-rate" value="0.05" onchange="calculateCommission()" class="sr-only">
+                                    <span class="text-xs font-bold text-center">5% (Khó)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Step Breakdown Checkboxes (Phân bổ công đoạn) -->
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 mb-4">
+                            <label class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-brand-orange">Bước 4: Các bước bạn trực tiếp đảm nhận</label>
+                            <button onclick="selectAllSteps(true)" class="text-[10px] text-slate-300 underline hover:text-white uppercase font-bold self-start sm:self-auto min-h-[30px]">Tự làm 100% (Full)</button>
+                        </div>
+                        <div class="space-y-3" id="calc-steps-list">
+                            <!-- Populated with step checkboxes -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Panel (Right) -->
+                <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-5 sm:p-8 shadow-2xl flex flex-col justify-between h-full border border-slate-100 relative">
+                    <div class="absolute -top-3 right-4 sm:right-6 bg-green-500 text-white text-[9px] uppercase tracking-widest px-3 py-1 rounded-full font-bold">
+                        Bảng tính Real-Time
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="text-center pb-4 border-b border-slate-100">
+                            <p class="text-xs text-slate-400 font-extrabold uppercase tracking-widest">Ước tính hoa hồng thực nhận</p>
+                            <p class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-navy mt-2 tracking-tight" id="calc-total-payout">0 VNĐ</p>
+                            <p class="text-[10px] text-slate-500 mt-2 font-medium leading-relaxed" id="calc-formula-desc">Bao gồm 8 UV lũy tiến phân bổ 5/5 các giai đoạn</p>
+                        </div>
+
+                        <!-- Progress indicators / Tiers achieved visually for Recruitment -->
+                        <div id="calculator-tier-pills" class="space-y-3">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Các mốc lũy tiến đã mở khóa:</p>
+                            <div class="space-y-2">
+                                <div id="pill-m1" class="flex justify-between items-center p-2.5 rounded-xl bg-orange-50 border border-orange-100 text-xs">
+                                    <span class="font-bold text-brand-orange">Mốc 1 (UV 1 -> 5):</span>
+                                    <span class="font-black text-brand-navy" id="pill-m1-val">0 VNĐ</span>
+                                </div>
+                                <div id="pill-m2" class="flex justify-between items-center p-2.5 rounded-xl bg-orange-50 border border-orange-100 text-xs">
+                                    <span class="font-bold text-brand-orange">Mốc 2 (UV 6 -> 10):</span>
+                                    <span class="font-black text-brand-navy" id="pill-m2-val">0 VNĐ</span>
+                                </div>
+                                <div id="pill-m3" class="flex justify-between items-center p-2.5 rounded-xl bg-orange-50 border border-orange-100 text-xs">
+                                    <span class="font-bold text-brand-orange">Mốc 3 (UV từ 11+):</span>
+                                    <span class="font-black text-brand-navy" id="pill-m3-val">0 VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detail allocation list -->
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Chi tiết phân rã số tiền theo bước:</p>
+                            <div id="payout-details" class="space-y-2 text-xs divide-y divide-slate-100">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <button onclick="copyToClipboard()" class="w-full bg-brand-navy hover:bg-brand-navyLight text-white py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 min-h-[44px]">
+                            <svg class="w-4 h-4 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            Sao chép kết quả tính toán
+                        </button>
+                        <p class="mt-4 text-[11px] text-slate-400 italic leading-relaxed text-center">
+                            *Lưu ý: Đây là công cụ mô phỏng dự đoán dựa trên khung chính sách. Số liệu thực tế sẽ được phê duyệt chính thức qua biên bản nghiệm thu của ban giám đốc.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section D: Roles -->
+    <section id="lo-trinh" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-xs bg-orange-100 px-3 py-1 rounded-full">Phần D</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy mt-3 uppercase tracking-tight">Phân cấp nhiệm vụ theo lộ trình phát triển</h2>
+                <div class="w-16 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- TTS Card -->
+                <div class="bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col h-full hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-orange-100 rounded-2xl flex items-center justify-center mb-6 text-brand-orange shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-4">1. TTS Sale (Thực tập sinh)</h4>
+                    <div class="space-y-6 flex-grow">
+                        <div>
+                            <p class="text-[10px] font-bold text-brand-orange uppercase mb-1.5 tracking-widest">Nhiệm vụ trọng tâm:</p>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Tập trung Bước 1 & 2. Khai thác dữ liệu thô từ BNI, hội nhóm doanh nhân, seeding... liên hệ nắm bắt nhu cầu sơ bộ ban đầu.</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-50">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1.5 tracking-widest">Quyền lợi thu nhập:</p>
+                            <p class="text-slate-600 text-xs leading-relaxed italic">
+                                Hưởng phần thưởng tương ứng thuộc Bước 1 & 2 sau khi khách hàng (do mình đem về) phát sinh UV hoàn tất thời gian bảo hành hoặc tất toán hợp đồng tư vấn.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thử việc Card -->
+                <div class="bg-brand-navy p-6 sm:p-8 rounded-[2.5rem] shadow-xl text-white flex flex-col h-full md:transform md:-translate-y-4 border border-white/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-orange/10 rounded-full blur-xl pointer-events-none"></div>
+                    <div class="w-14 h-14 bg-brand-orange rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-orange-500/20 shrink-0">
+                        <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-white">2. Thử việc Sale (Sale Admin tập sự)</h4>
+                    <div class="space-y-6 flex-grow">
+                        <div>
+                            <p class="text-[10px] font-bold text-brand-orange uppercase mb-1.5 tracking-widest">Nhiệm vụ trọng tâm:</p>
+                            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Học cách làm hồ sơ giải pháp, lên báo giá tiêu chuẩn và trực tiếp tham gia cùng đàn anh để hỗ trợ chốt hợp đồng (Bước 3).</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1.5 tracking-widest">Quyền lợi thu nhập:</p>
+                            <p class="text-slate-300 text-xs leading-relaxed italic">
+                                Nhận thưởng theo đúng tỷ lệ định biên của các bước thực tế tham gia hỗ trợ dựa trên bảng phân rã công việc.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Senior Card -->
+                <div class="bg-white p-6 sm:p-8 rounded-[2.5rem] shadow-sm border border-slate-100 flex flex-col h-full hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center mb-6 text-brand-navy shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                            <polyline points="16 7 22 7 22 13" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-navy mb-4">3. Nhân sự Sale (Senior Sale)</h4>
+                    <div class="space-y-6 flex-grow">
+                        <div>
+                            <p class="text-[10px] font-bold text-brand-orange uppercase mb-1.5 tracking-widest">Nhiệm vụ trọng tâm:</p>
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Trực tiếp thương thảo, thuyết phục, ký chốt (Bước 3), điều phối triển khai (Bước 4) và theo sát thu hồi công nợ cuối cùng (Bước 5).</p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-50">
+                            <p class="text-[10px] font-bold text-slate-400 uppercase mb-1.5 tracking-widest">Quyền lợi tối đa:</p>
+                            <ul class="text-slate-600 text-xs leading-relaxed italic space-y-2">
+                                <li class="flex items-start"><span class="text-brand-orange mr-2 font-bold">•</span> Nhận thưởng Bước 3, 4, 5 nếu tiếp nhận data chuyển giao từ TTS.</li>
+                                <li class="flex items-start"><span class="text-brand-orange mr-2 font-bold">•</span> Nhận trọn vẹn 100% thưởng nếu tự lực tìm kiếm data khai thác đến hết bước 5.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section E: General Regulations -->
+    <section id="quy-dinh" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-brand-orange font-bold tracking-widest uppercase text-xs bg-orange-100 px-3 py-1 rounded-full">Phần E</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-navy mt-3 uppercase tracking-tight">Quy định chung</h2>
+                <div class="w-16 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+                <!-- Transition rule -->
+                <div class="bg-slate-50 p-6 sm:p-10 rounded-[2.5rem] border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <h5 class="text-base sm:text-lg font-bold text-brand-navy mb-6 uppercase border-b border-slate-200 pb-4 tracking-tight flex items-center gap-2">
+                            <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+                            Quy định Tính kế thừa & Chuyển giao
+                        </h5>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="text-[10px] font-bold text-brand-orange uppercase mb-1.5 tracking-widest">Trường hợp nghỉ việc:</p>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed italic border-l-4 border-brand-orange pl-4">
+                                    Nhân sự nghỉ việc trước khi hoàn thành hết hợp đồng thì chỉ được tất toán ở các bước bản thân đã hoàn thành 100% và bàn giao công vụ đúng kỳ hạn.
+                                </p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold text-brand-navy uppercase mb-1.5 tracking-widest">Bàn giao và tiếp quản:</p>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed border-l-4 border-slate-300 pl-4">
+                                    Mọi bước dở dang còn lại được chuyển giao rõ ràng cho nhân sự tiếp cận mới. Người tiếp quản sẽ thụ hưởng phần trăm thưởng ở các giai đoạn sau khi đã nghiệm thu hoàn hảo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payout times -->
+                <div class="bg-brand-navy p-6 sm:p-10 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden flex flex-col justify-center">
+                    <div class="absolute -top-10 -right-10 p-8 opacity-5 pointer-events-none">
+                        <svg class="w-48 h-48 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" x2="16" y1="2" y2="6" />
+                            <line x1="8" x2="8" y1="2" y2="6" />
+                            <line x1="3" x2="21" y1="10" y2="10" />
+                        </svg>
+                    </div>
+                    <h5 class="text-base sm:text-lg font-bold mb-6 sm:mb-8 uppercase border-b border-white/10 pb-4 tracking-tight flex items-center gap-2">
+                        <svg class="w-5 h-5 text-brand-orange shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        Thời điểm tất toán thưởng
+                    </h5>
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex items-start space-x-3.5">
+                            <div class="bg-brand-orange p-2 rounded-lg mt-1 shrink-0">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-brand-orange font-bold uppercase text-xs mb-1">Đối với Thưởng Ứng Viên (Tuyển dụng):</p>
+                                <p class="text-xs text-slate-300 leading-relaxed italic">Chi trả ngay vào kỳ lương liền kề sau khi có biên bản xác nhận hết thời hạn bảo hành ứng viên và Khách hàng đã thanh toán 100% hóa đơn tài chính của đợt đó.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3.5">
+                            <div class="bg-white/10 p-2 rounded-lg mt-1 shrink-0">
+                                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold uppercase text-xs mb-1">Đối với Thưởng HĐ Tư vấn/Setup:</p>
+                                <p class="text-xs text-slate-300 leading-relaxed italic">Quyết toán thực tế sau khi đã truy thu đủ 100% dòng tiền giá trị hợp đồng thanh lý.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50 py-12 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-navy p-2 rounded-lg">
+                    <span class="text-brand-orange text-lg font-black tracking-tighter">GPS</span>
+                </div>
+                <span class="text-slate-500 text-xs font-semibold normal-case">&copy; 2026 GPS Group. Toàn bộ chính sách áp dụng nội bộ hệ thống.</span>
+            </div>
+            <div class="flex space-x-6 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
+                <span class="hover:text-brand-orange cursor-pointer transition-colors">Minh bạch</span>
+                <span>•</span>
+                <span class="hover:text-brand-orange cursor-pointer transition-colors">Công bằng</span>
+                <span>•</span>
+                <span class="hover:text-brand-orange cursor-pointer transition-colors">Bền vững</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data model for collaboration steps (Do not change or remove any existing data)
+        const steps = [
+            { 
+                title: "Bước 1", 
+                label: "Khai thác Data (BNI, Seeding...)", 
+                actor: "Nhân viên Kinh doanh", 
+                bonus650: 300000, 
+                bonus350: 150000, 
+                consultPercent: 0.40, // 40% of the selected total rate
+                consultLabel: "40%",
+                desc: "Tìm kiếm các nguồn data tiềm năng từ các kênh BNI, group cộng đồng doanh nghiệp, tham gia các buổi offline hoặc seeding thu thập nhu cầu ban đầu.",
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /></svg>` 
+            },
+            { 
+                title: "Bước 2", 
+                label: "Khai thác nhu cầu & Thông tin KH", 
+                actor: "Nhân viên Kinh doanh", 
+                bonus650: 200000, 
+                bonus350: 100000, 
+                consultPercent: 0.20, // 20%
+                consultLabel: "20%",
+                desc: "Liên hệ làm quen, đào sâu vấn đề khó khăn của doanh nghiệp, thu thập hồ sơ thông tin của đối tác để gửi sang cho team chuyên trách lên giải pháp phù hợp.",
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>` 
+            },
+            { 
+                title: "Bước 3", 
+                label: "Tư vấn chi tiết & Chốt HĐ", 
+                actor: "Nhân viên Kinh doanh", 
+                bonus650: 50000, 
+                bonus350: 50000, 
+                consultPercent: 0.20, // 20%
+                consultLabel: "20%",
+                desc: "Thuyết trình bản đề xuất, giải pháp setup hoặc cung ứng nhân tài. Thương thuyết về mức chi phí và tiến hành ký kết thành công hợp đồng dịch vụ chính thức.",
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V8Z" /><circle cx="10" cy="12" r="1" /><circle cx="14" cy="12" r="1" /><circle cx="6" cy="12" r="1" /></svg>` 
+            },
+            { 
+                title: "Bước 4", 
+                label: "Tạo nhóm & Thúc đẩy triển khai", 
+                actor: "Nhân viên Kinh doanh", 
+                bonus650: 50000, 
+                bonus350: 25000, 
+                consultPercent: 0.10, // 10%
+                consultLabel: "10%",
+                desc: "Thiết lập đội ngũ khai thác ứng tuyển hoặc tư vấn tại thực địa, theo dõi KPI, hỗ trợ thúc đẩy tiến trình bàn giao đúng cam kết SLA cho khách hàng.",
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="2" width="8" height="4" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg>` 
+            },
+            { 
+                title: "Bước 5", 
+                label: "Chăm sóc & Thu hồi công nợ", 
+                actor: "Sale Admin", 
+                bonus650: 50000, 
+                bonus350: 25000, 
+                consultPercent: 0.10, // 10%
+                consultLabel: "10%",
+                desc: "Chăm sóc đối tác định kỳ, nhận phản hồi chất lượng, phát hành yêu cầu thanh toán / hóa đơn và đôn đốc nhắc nhở thanh toán đúng thời hạn hợp đồng.",
+                icon: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" /></svg>` 
+            }
+        ];
+
+        let activeStep = 0;
+        let selectedRole = 'senior'; // defaults to Senior (has full checklist enabled)
+
+        // Utility: Format currency to Vietnamese Dong
+        function formatVND(value) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(value).replace('₫', 'VNĐ');
+        }
+
+        // Toggle Mobile Navigation Menu with responsive animation
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('active');
+        }
+
+        // --- SECTION C: Dynamic Interactive Tabs & Touch indicators ---
+        function renderSectionCTabs() {
+            const tabsContainer = document.getElementById('process-tabs');
+            if (!tabsContainer) return;
+
+            tabsContainer.innerHTML = steps.map((step, idx) => {
+                const isActive = idx === activeStep;
+                return `
+                    <button 
+                        type="button"
+                        id="process-tab-btn-${idx}"
+                        onclick="setActiveStep(${idx})"
+                        class="flex-1 min-w-[145px] sm:min-w-[160px] p-4 sm:p-5 rounded-2xl text-center transition-all duration-200 flex flex-col justify-between items-center border-2 snap-center ${
+                            isActive 
+                                ? 'bg-brand-orange text-white border-brand-orange shadow-xl transform -translate-y-1' 
+                                : 'bg-slate-50 text-slate-500 border-transparent hover:bg-slate-100/85 hover:text-slate-800'
+                        }"
+                    >
+                        <div class="flex justify-center mb-2.5 items-center ${isActive ? 'text-white' : 'text-slate-400'}">${step.icon}</div>
+                        <p class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest opacity-80 mb-1">${step.title}</p>
+                        <p class="text-xs font-bold leading-snug line-clamp-2 h-8 flex items-center justify-center">${step.label}</p>
+                        <span class="mt-3 text-[9px] font-black uppercase py-0.5 px-2 rounded-full ${
+                            isActive ? 'bg-white text-brand-orange' : 'bg-slate-200 text-slate-600'
+                        }">
+                            ${step.actor}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            // Render mobile-only indicators
+            const indicatorsContainer = document.getElementById('tab-indicators-mobile');
+            if (indicatorsContainer) {
+                indicatorsContainer.innerHTML = steps.map((_, idx) => {
+                    const isActive = idx === activeStep;
+                    return `<span class="w-2 h-2 rounded-full transition-all duration-300 ${isActive ? 'bg-brand-orange w-5' : 'bg-slate-200'}"></span>`;
+                }).join('');
+            }
+
+            renderSectionCContent();
+        }
+
+        function renderSectionCContent() {
+            const contentContainer = document.getElementById('process-content');
+            if (!contentContainer) return;
+
+            const step = steps[activeStep];
+            contentContainer.innerHTML = `
+                <div class="grid md:grid-cols-2 gap-8 md:gap-10 items-center">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-orange-100 text-brand-orange">
+                            <span>Chi tiết công việc của</span> ${step.actor}
+                        </div>
+                        <h4 class="text-brand-navy font-black text-xl sm:text-2xl uppercase tracking-tight">${step.title}: ${step.label}</h4>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${step.desc}</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Recruitment split card -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest block mb-2">Thưởng Tuyển Dụng</span>
+                                <div class="space-y-2.5">
+                                    <div class="flex justify-between items-center text-xs">
+                                        <span class="text-slate-500 font-medium">Gói 650K:</span>
+                                        <span class="font-extrabold text-brand-navy text-sm">${formatVND(step.bonus650)}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center text-xs">
+                                        <span class="text-slate-500 font-medium">Gói 350K:</span>
+                                        <span class="font-extrabold text-brand-navy text-sm">${formatVND(step.bonus350)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="text-[9px] text-slate-400 italic block mt-4 border-t border-slate-50 pt-2">*Định chuẩn số tiền tính trên đầu mỗi 1 ứng viên thành công</span>
+                        </div>
+
+                        <!-- Consulting split card -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <span class="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest block mb-2">HĐ Tư Vấn & Setup</span>
+                                <p class="text-xs text-slate-500">Tỷ lệ chia sẻ trong giai đoạn này:</p>
+                                <p class="text-3xl font-black text-brand-orange mt-2">${step.consultLabel}</p>
+                            </div>
+                            <span class="text-[9px] text-slate-400 italic block mt-2 border-t border-slate-50 pt-2">*Tính trên tổng quỹ thưởng thực tế (3% - 5% HĐ)</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setActiveStep(idx) {
+            activeStep = idx;
+            renderSectionCTabs();
+            
+            // Auto scroll active tab into view on mobile
+            const activeBtn = document.getElementById(`process-tab-btn-${idx}`);
+            const container = document.getElementById('process-tabs-container');
+            if (activeBtn && container) {
+                const extraOffset = container.offsetWidth / 2 - activeBtn.offsetWidth / 2;
+                container.scrollTo({
+                    left: activeBtn.offsetLeft - extraOffset,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // --- INTERACTIVE CALCULATOR ENGINE ---
+
+        function initCalculator() {
+            renderCalculatorCheckboxes();
+            calculateCommission();
+        }
+
+        // Toggle UI elements for Recruitment vs Consulting contract calculation
+        function toggleCalcType(type) {
+            const recruitInput = document.getElementById('calc-input-tuyendung');
+            const consultInput = document.getElementById('calc-input-tuvan');
+            const tierPills = document.getElementById('calculator-tier-pills');
+
+            if (type === 'tuyendung') {
+                recruitInput.classList.remove('hidden');
+                consultInput.classList.add('hidden');
+                tierPills.classList.remove('hidden');
+            } else {
+                recruitInput.classList.add('hidden');
+                consultInput.classList.remove('hidden');
+                tierPills.classList.add('hidden');
+            }
+            calculateCommission();
+        }
+
+        // Render standard check-list for the 5-step breakdown inside the calculator
+        function renderCalculatorCheckboxes() {
+            const listContainer = document.getElementById('calc-steps-list');
+            if (!listContainer) return;
+
+            listContainer.innerHTML = steps.map((step, idx) => {
+                // Determine checking state based on role preset
+                let isChecked = true;
+                if (selectedRole === 'tts' && idx > 1) isChecked = false; // TTS only does step 1 & 2
+                if (selectedRole === 'thuviec' && idx > 2) isChecked = false; // Thử việc does step 1, 2, 3
+
+                return `
+                    <label class="flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-white/5 border border-white/5 cursor-pointer hover:bg-white/10 transition-colors min-h-[44px]">
+                        <div class="flex items-center gap-3">
+                            <input 
+                                type="checkbox" 
+                                id="calc-step-chk-${idx}" 
+                                value="${idx}" 
+                                ${isChecked ? 'checked' : ''} 
+                                onchange="onCheckboxChange()"
+                                class="w-5 h-5 text-brand-orange accent-brand-orange rounded focus:ring-0 shrink-0"
+                            >
+                            <div>
+                                <span class="text-xs sm:text-sm font-bold block text-white">${step.title}: ${step.label}</span>
+                                <span class="text-[9px] sm:text-[10px] text-slate-400 uppercase font-medium">Bản quyền phân bổ: ${step.actor}</span>
+                            </div>
+                        </div>
+                        <span class="text-[9px] sm:text-[10px] bg-brand-orange/10 border border-brand-orange/20 text-brand-orange px-2.5 py-0.5 rounded-full font-extrabold uppercase shrink-0">
+                            ${step.consultLabel} split
+                        </span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        // Changes checkbox layout states safely on click
+        function onCheckboxChange() {
+            // Uncheck the active preset look since user is customizing manually
+            document.getElementById('role-btn-tts').className = "py-3 px-2 rounded-xl border text-center transition-all-300 bg-white/5 border-white/10 hover:border-brand-orange font-bold text-xs sm:text-sm flex items-center justify-center min-h-[44px] text-slate-300";
+            document.getElementById('role-btn-thuviec').className = "py-3 px-2 rounded-xl border text-center transition-all-300 bg-white/5 border-white/10 hover:border-brand-orange font-bold text-xs sm:text-sm flex items-center justify-center min-h-[44px] text-slate-300";
+            document.getElementById('role-btn-senior').className = "py-3 px-2 rounded-xl border text-center transition-all-300 bg-white/5 border-white/10 hover:border-brand-orange font-bold text-xs sm:text-sm flex items-center justify-center min-h-[44px] text-slate-300";
+            
+            calculateCommission();
+        }
+
+        // Apply a strict preset to checkboxes based on GPS job roles
+        function setCalcRole(role) {
+            selectedRole = role;
+            
+            // Toggle active classes on role selector buttons
+            const roles = ['tts', 'thuviec', 'senior'];
+            roles.forEach(r => {
+                const btn = document.getElementById(`role-btn-${r}`);
+                if (r === role) {
+                    btn.className = "py-3 px-2 rounded-xl border text-center transition-all-300 bg-brand-orange border-brand-orange text-white font-bold text-xs sm:text-sm shadow-md shadow-orange-500/20 flex items-center justify-center min-h-[44px]";
+                } else {
+                    btn.className = "py-3 px-2 rounded-xl border text-center transition-all-300 bg-white/5 border-white/10 hover:border-brand-orange font-bold text-xs sm:text-sm flex items-center justify-center min-h-[44px] text-slate-300";
+                }
+            });
+
+            // Refresh checkboxes based on preset
+            renderCalculatorCheckboxes();
+            calculateCommission();
+        }
+
+        // Force selection of all steps
+        function selectAllSteps(val) {
+            for (let i = 0; i < 5; i++) {
+                const chk = document.getElementById(`calc-step-chk-${i}`);
+                if (chk) chk.checked = val;
+            }
+            onCheckboxChange();
+        }
+
+        // --- THE CORE MATHEMATICAL CALCULATION LOGIC ---
+        function calculateCommission() {
+            // Find active calculation type
+            const activeContractType = document.querySelector('input[name="calc-contract"]:checked').value;
+            
+            // Read selected checklist
+            let selectedSteps = [];
+            for (let i = 0; i < 5; i++) {
+                const chk = document.getElementById(`calc-step-chk-${i}`);
+                if (chk && chk.checked) {
+                    selectedSteps.push(i);
+                }
+            }
+
+            let totalPayout = 0;
+            let breakdownHTML = '';
+            let formulaDesc = '';
+
+            if (activeContractType === 'tuyendung') {
+                // --- CASE A: Progressive Recruitment Calculation ---
+                const numCandidates = parseInt(document.getElementById('input-uv-count').value);
+                document.getElementById('uv-badge-val').innerText = `${numCandidates} UV`;
+
+                // Read selected Gói Định Giá Gốc
+                const baseTierRate = parseInt(document.querySelector('input[name="uv-rate"]:checked').value);
+                
+                // Set step calculations proportional to original standards:
+                // Normal scale is based on 650K max. If 350K max is selected, we scale down step awards proportionally.
+                const scaleFactor = baseTierRate / 650.0;
+
+                // Step allocations
+                // Step 1: 300K, Step 2: 200K, Step 3: 50K, Step 4: 50K, Step 5: 50K
+                const stepAllocationsMax = [300000, 200000, 50000, 50000, 50000];
+                const activeStepPayouts = stepAllocationsMax.map(v => v * scaleFactor);
+
+                // Progressive scaling coefficients for targets
+                // Mốc 1 (1->5): Base rate (e.g. 650K total)
+                // Mốc 2 (6->10): x1.538 (1,000,000 / 650,000)
+                // Mốc 3 (11+): x3.076 (2,000,000 / 650,000)
+                const coefM1 = 1.0;
+                const coefM2 = 1000000 / 650000;
+                const coefM3 = 2000000 / 650000;
+
+                let payoutM1 = 0;
+                let payoutM2 = 0;
+                let payoutM3 = 0;
+
+                let countM1 = Math.min(numCandidates, 5);
+                let countM2 = numCandidates > 5 ? Math.min(numCandidates - 5, 5) : 0;
+                let countM3 = numCandidates > 10 ? numCandidates - 10 : 0;
+
+                // Helper to sum active step weights
+                let sumOfSelectedStepMaxValues = 0;
+                selectedSteps.forEach(idx => {
+                    sumOfSelectedStepMaxValues += activeStepPayouts[idx];
+                });
+
+                payoutM1 = countM1 * sumOfSelectedStepMaxValues * coefM1;
+                payoutM2 = countM2 * sumOfSelectedStepMaxValues * coefM2;
+                payoutM3 = countM3 * sumOfSelectedStepMaxValues * coefM3;
+
+                totalPayout = payoutM1 + payoutM2 + payoutM3;
+
+                // Update visual pills for progressive tiers
+                document.getElementById('pill-m1-val').innerText = formatVND(payoutM1);
+                document.getElementById('pill-m2-val').innerText = formatVND(payoutM2);
+                document.getElementById('pill-m3-val').innerText = formatVND(payoutM3);
+
+                // Highlight active tier pills
+                document.getElementById('pill-m1').className = countM1 > 0 ? "flex justify-between items-center p-2.5 rounded-xl bg-orange-100 border border-brand-orange text-xs" : "flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs opacity-50";
+                document.getElementById('pill-m2').className = countM2 > 0 ? "flex justify-between items-center p-2.5 rounded-xl bg-orange-100 border border-brand-orange text-xs" : "flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs opacity-50";
+                document.getElementById('pill-m3').className = countM3 > 0 ? "flex justify-between items-center p-2.5 rounded-xl bg-orange-100 border border-brand-orange text-xs animate-pulse" : "flex justify-between items-center p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs opacity-50";
+
+                formulaDesc = `Tuyển dụng ${numCandidates} UV lũy tiến (Gói ${baseTierRate}K/UV) qua ${selectedSteps.length} bước bạn chọn.`;
+
+                // Build breakdown list
+                breakdownHTML = steps.map((step, idx) => {
+                    const isParticipating = selectedSteps.includes(idx);
+                    if (!isParticipating) return '';
+                    
+                    // calculate progressive share value for this specific step
+                    let stepRewardM1 = countM1 * activeStepPayouts[idx] * coefM1;
+                    let stepRewardM2 = countM2 * activeStepPayouts[idx] * coefM2;
+                    let stepRewardM3 = countM3 * activeStepPayouts[idx] * coefM3;
+                    let totalStepReward = stepRewardM1 + stepRewardM2 + stepRewardM3;
+
+                    return `
+                        <div class="flex justify-between items-center py-2.5">
+                            <div>
+                                <span class="font-bold text-slate-800">${step.title}</span>
+                                <span class="text-[10px] text-slate-400 block">${step.label}</span>
+                            </div>
+                            <span class="font-bold text-slate-900 shrink-0">${formatVND(totalStepReward)}</span>
+                        </div>
+                    `;
+                }).join('');
+
+            } else {
+                // --- CASE B: Consulting / Setup Percent Allocation Calculation ---
+                const contractValue = parseFloat(document.getElementById('input-contract-val').value) || 0;
+                const totalCommissionRate = parseFloat(document.querySelector('input[name="consult-rate"]:checked').value);
+                
+                const totalAvailablePool = contractValue * totalCommissionRate;
+
+                // Sum of active step percentages
+                let activeStepsCombinedWeight = 0;
+                selectedSteps.forEach(idx => {
+                    activeStepsCombinedWeight += steps[idx].consultPercent;
+                });
+
+                totalPayout = totalAvailablePool * activeStepsCombinedWeight;
+                formulaDesc = `HĐ ${formatVND(contractValue)} x ${(totalCommissionRate * 100).toFixed(0)}% (Quỹ thưởng) x ${(activeStepsCombinedWeight * 100).toFixed(0)}% (Các bước tham gia)`;
+
+                // Build breakdown list
+                breakdownHTML = steps.map((step, idx) => {
+                    const isParticipating = selectedSteps.includes(idx);
+                    if (!isParticipating) return '';
+
+                    const stepShare = totalAvailablePool * step.consultPercent;
+
+                    return `
+                        <div class="flex justify-between items-center py-2.5">
+                            <div>
+                                <span class="font-bold text-slate-800">${step.title} (${(step.consultPercent*100).toFixed(0)}%)</span>
+                                <span class="text-[10px] text-slate-400 block">${step.label}</span>
+                            </div>
+                            <span class="font-bold text-slate-900 shrink-0">${formatVND(stepShare)}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render output values to UI
+            document.getElementById('calc-total-payout').innerText = formatVND(totalPayout);
+            document.getElementById('calc-formula-desc').innerText = formulaDesc;
+            document.getElementById('payout-details').innerHTML = breakdownHTML || '<p class="text-xs text-red-500 italic py-2">Vui lòng chọn ít nhất 1 bước công đoạn đảm nhận!</p>';
+        }
+
+        // Clipboard copying for calculated rewards
+        function copyToClipboard() {
+            const contractType = document.querySelector('input[name="calc-contract"]:checked').value;
+            const payoutStr = document.getElementById('calc-total-payout').innerText;
+            const desc = document.getElementById('calc-formula-desc').innerText;
+            
+            const textToCopy = `[GPS COMMISSION CALCULATOR]
+- Loại hợp đồng: ${contractType === 'tuyendung' ? 'HĐ Tuyển dụng lũy tiến' : 'HĐ Tư vấn / Setup'}
+- Vai trò preset: ${selectedRole.toUpperCase()}
+- Thu nhập ước tính: ${payoutStr}
+- Cơ sở tính: ${desc}
+---
+Tính toán tự động theo chính sách thưởng GPS 2026.`;
+
+            // Standard fallback copier for browser environments
+            const tempInput = document.createElement("textarea");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            // Simple micro UX notification rather than ugly alerts
+            const copyBtn = document.querySelector('#calculator button[onclick="copyToClipboard()"]');
+            const originalHTML = copyBtn.innerHTML;
+            copyBtn.innerHTML = `<svg class="w-4 h-4 text-green-500 animate-bounce shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Đã sao chép thành công!`;
+            copyBtn.classList.remove('bg-brand-navy');
+            copyBtn.classList.add('bg-green-800');
+            
+            setTimeout(() => {
+                copyBtn.innerHTML = originalHTML;
+                copyBtn.classList.remove('bg-green-800');
+                copyBtn.classList.add('bg-brand-navy');
+            }, 2500);
+        }
+
+        // Window startup triggers
+        window.onload = function() {
+            renderSectionCTabs();
+            initCalculator();
+        };
+    </script>
+</body>
+</html>
